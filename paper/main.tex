@@ -1,0 +1,319 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.95]{inconsolata}
+\usepackage[final]{microtype}
+\usepackage{xcolor,titlesec,booktabs,array}
+\definecolor{ink}{HTML}{152E44}
+\definecolor{teal}{HTML}{09685F}
+\definecolor{body}{HTML}{19222B}
+\definecolor{lightink}{HTML}{476074}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={wingsyuyi-satori},pdftitle={Non-freeness of rational two-parabolic groups},
+  pdfsubject={A finite counting proof and a Lean 4 formalization},
+  pdfkeywords={two parabolic matrices, free group, relation number, Lean 4}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{empty}
+\linespread{1.02}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.64em}{}
+\titlespacing*{\section}{0pt}{12pt}{7pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\newtheoremstyle{lu}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.52em}{}
+\theoremstyle{lu}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\proofname}{\sffamily\bfseries\upshape\color{ink}Proof}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\ev}[1]{[#1]}
+\newcommand{\code}[1]{\textcolor{ink}{\texttt{#1}}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\repourl}{https://github.com/wingsyuyi-satori/lyndon-ullman/tree/v1.0.0}
+\begin{document}
+\color{body}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Non-freeness of rational\\[1pt]two-parabolic groups\par}
+\vspace{7pt}
+\noindent{\large\sffamily\color{ink}wingsyuyi-satori}\hfill
+{\sffamily\small\color{lightink}12 December 2026 \quad / \quad v1.0.0}\par
+\vspace{6pt}
+\noindent{\color{teal}\rule{\linewidth}{.9pt}}\par
+\vspace{2pt}
+{\small\noindent\textbf{\textcolor{teal}{Abstract.}}\enspace
+For every rational $q$ with $0<|q|<4$, we prove that the lower unipotent shear of parameter $q$ and the upper unipotent shear of parameter $1$ generate a non-free group.
+The proof counts reduced words of the same length with bounded real matrix entries and a common denominator. Appending integral words and taking quotients of pairs in the same real box increases the logarithm of the word count per unit of denominator exponent.
+A shared prefix creates multiplicities, but each complete block in that prefix also saves two blocks in the denominator estimate. Iteration forces an exact relation. The argument is formalized in Lean~4.\par}
+
+\section{The rational non-freeness problem}
+For $q\in\Q$ write
+\[
+ A=A(q)=\mat{1}{0}{q}{1},\qquad B=\mat{1}{1}{0}{1}.
+\]
+Let $F(a,b)$ be the free group on two letters. Write $\pi_q$ for the homomorphism into $\SL(\Q)$ that sends $a$ to $A$ and $b$ to $B$.
+
+\begin{theorem}\label{main}
+If $q\in\Q$ and $0<|q|<4$, then $\ker\pi_q\ne\{1\}$.
+Moreover, $\langle A,B\rangle$ is not a free group of any rank.
+\end{theorem}
+
+Conjugation by the matrix exchanging the two coordinates takes the unordered pair to
+\[
+ \left\{\mat{1}{0}{1}{1},\ \mat{1}{q}{0}{1}\right\}.
+\]
+Thus the second assertion gives the Main Conjecture of Kim and Koberda~\cite{KK}, in their normalization inside $\SL(\mathbb C)$. The question goes back to work of Lyndon and Ullman~\cite{LU}. Brody, Fisher, Mj and van Limbeek~\cite[Theorem~3.10]{BF} deduced a stronger finite-index conclusion for non-integral rational $q\in(-4,4)$ from the Greenberg--Shalom hypothesis. Our proof is unconditional and concerns non-freeness.
+
+\subsection*{Idea of the proof}
+Write $|q|=s/t$. With the entries bounded and the common denominator dividing $t^n$, the number of possible matrices grows at most exponentially in $n$. We build more formal words than this bound allows. The gain comes from appending words with integral matrix values. They contribute many choices without increasing $n$. After taking quotients, we control the loss of choices by reading the reduced words back from their ends.
+
+\newpage
+\section{Words, denominators and real boxes}
+Replacing $a$ by $a^{-1}$ is an automorphism of the free group and replaces $q$ by $-q$. We may assume $q=s/t$ with $s,t$ positive integers and $0<q<4$. No coprimality condition is needed. For a word $u$, let $\ev{u}$ denote its matrix value. We say that $u$ has \emph{denominator exponent at most $n$} if
+\[
+ t^n\ev{u}\in M_2(\Z).
+\]
+Exponents add as upper bounds under multiplication. They are preserved by inversion because the matrices have determinant one. For a real matrix $X$ let
+\[
+ H(X)=2\max_{i,j}|X_{ij}|.
+\]
+Then $H(XY)\le H(X)H(Y)$, because each entry of $XY$ is a sum of two products. We call $H(\ev{u})$ the height of $u$ and the maximum of these heights the height of a finite set of words.
+
+A \emph{table} is a nonempty finite set of distinct freely reduced words, all of the same positive length, beginning with $a^{\pm1}$ and ending with $b^{\pm1}$. Length counts individual letters, so $a^t$ has length $t$. Concatenations of table words are reduced. If $\C$ has size $N$, the set $\C^m$ of all $m$-fold concatenations has size $N^m$, since the equal block lengths determine the cuts. These counts allow distinct words to have the same matrix value.
+
+\begin{lemma}[Real boxes]\label{boxes}
+For any integer $w\ge0$, the matrices $X\in\SL(\R)$ with $H(X)\le2^w$ can be assigned at most
+\[
+ Z_w=(w+2)2^{2w+6}
+\]
+labels so that equally labelled matrices $X,Y$ satisfy $H(Y^{-1}X)\le32$.
+\end{lemma}
+
+\begin{proof}
+Choose a largest entry in absolute value, in position $(i,j)$, breaking ties consistently. Put $x=|X_{ij}|$. Since $1=|\det X|\le2x^2$, we can choose $D=2^h$ with an integer $0\le h\le w$ and $x\le D\le2x$. Write $i'$ for the other row and put $\lambda_X=X_{i'j}/X_{ij}\in[-1,1]$. Record $i,j,h$ and the interval containing $\lambda_X$ in a partition of $[-1,1]$ into $2^{2w+1}$ equal intervals, assigning each endpoint to one interval. This uses at most $4(w+1)2^{2w+1}\le Z_w$ labels.
+
+For either column $r$, the determinant identity gives
+\[
+ |X_{i'r}-\lambda_X X_{ir}|\le 1/x\le 2/D.
+\]
+If $Y$ has the same label, the same estimate holds for $Y$ with the same $D$, and $|\lambda_X-\lambda_Y|\le2^{-2w}$. Hence for any two columns $r,u$,
+\begin{align*}
+ |Y_{iu}X_{i'r}-Y_{i'u}X_{ir}|
+ &\le D(2/D)+(2/D)D+D^2\,2^{-2w}\\
+ &\le 5 .
+\end{align*}
+Up to sign these expressions are the entries of $Y^{-1}X$. Thus $H(Y^{-1}X)\le10$, which gives the stated bound with room to spare.
+\end{proof}
+
+\newpage
+\section{Two tables of words}
+We construct many words with integral values and, separately, a starting table with uniformly bounded entries.
+
+\begin{lemma}[Integral table]\label{integral}
+There are an integer $c>0$ and a table $\D$ of size $P=2^{c+1}$ such that every $h\in\D$ satisfies
+$\ev{h}\in\SL(\Z)$ and $H(\ev{h})\le2^c$.
+\end{lemma}
+
+\begin{proof}
+The matrix $A^t=\bigl(\begin{smallmatrix}1&0\\s&1\end{smallmatrix}\bigr)$ is integral. Put $r_i=a^t b^i$ for $i\ge1$.
+If $2^j\le i<2^{j+1}$, then
+\[
+ H(\ev{r_i})\le 2(s+1)\,2(i+1)\le 2^{s+3+j},
+\]
+using $s+1\le2^s$. Set $J=2^{2(s+3)+2}$ and $a_0=2(s+3)+J$. For every $0\le j<J$ form all words $r_i r_{i'}$ with
+\[
+ 2^j\le i<2^{j+1},\qquad 2^{J-j}\le i'<2^{J-j+1}.
+\]
+There are $2^J$ choices for each $j$, disjoint as $j$ varies. Thus we have
+$J2^J=2^{a_0+2}$ words, each with height at most $2^{a_0}$.
+
+Concatenate $L$ of these pairs. The successive positive $b$-runs, separated by $a^t$, recover the ordered list of pairs. If $E$ is the maximum length of one pair, at most $LE+1$ lengths occur. Some length therefore has at least
+\[
+ \frac{2^{(a_0+2)L}}{LE+1}\ \ge\ 2^{a_0L+1}
+\]
+words for sufficiently large $L$. Take $c=a_0L$ and retain exactly $2^{c+1}$ of that length. Their heights are at most $2^{a_0L}=2^c$ by submultiplicativity. All have the required first and last letters.
+\end{proof}
+
+\begin{lemma}[Initial table]\label{initial}
+For each integer $r\ge1$ there is a table of size $2^r$ with height at most $4$ and some common denominator exponent $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $E=AB^{-1}$ and $E'=B^{-1}A=B^{-1}EB$. The matrix $E$ preserves
+\[
+ qx^2-qxy+y^2=q(x-y/2)^2+(1-q/4)y^2.
+\]
+This form is positive definite precisely for $0<q<4$. Hence the powers of $E$ are bounded. Two powers $E^i,E^j$ with $i<j$ can be made arbitrarily close by finite subdivision of a bounded box. Their inverses are bounded too, so $E^{j-i}$ can be made arbitrarily close to $I$. Conjugation gives the same conclusion for $(E')^{j-i}$ with the same exponent.
+
+Put $u_0=(ab^{-1})^k$, $u_1=(b^{-1}a)^k$. Choose $k=j-i>0$ so that every product of $r+2$ of the two powers has height at most $4$. This follows by continuity at the identity for the finitely many products, since $H(I)=2$. Use the words
+\[
+             u_0\,u_{\epsilon_1}\cdots u_{\epsilon_r}\,u_0,
+             \qquad \epsilon_i\in\{0,1\}.
+\]
+Only $a,b^{-1}$ occur. The blocks have equal lengths and different first letters, so these words are reduced and distinct. Their common length is a valid exponent $n$.
+\end{proof}
+
+\newpage
+\section{Amplifying a table}\label{amp}
+Fix $\D,c,P$ from Lemma~\ref{integral} and let $e$ be the length of its words. Choose an integer $g\ge1$ and set $T$ so that
+\[
+             2^g\ge 2(s+1)\cdot32,\qquad T=8(c+1).
+\]
+For positive integers $k,n$ say that $\C$ has parameters $(k,n)$ if it is a table of size $N=2^{Tk}$ with
+\[
+       H(\ev{u})\le2^g,\qquad t^n\ev{u}\in M_2(\Z)\qquad (u\in\C).
+\]
+Here $g,T$ stay fixed throughout the argument. A new table may have a different word length.
+
+\begin{proposition}[Amplification]\label{step}
+Suppose $\C$ has parameters $(k,n)$ and $k\ge8(g+1)$. There are integers $M\ge1$ and $0\le j<m=TM$ and a table with parameters
+\begin{equation}\label{stepformula}
+       k'=\bigl(2(m-j)+M\bigr)k,\qquad n'=2(m-j)n .
+\end{equation}
+\end{proposition}
+
+\subsection*{Counting pairs with equal labels}
+Let $d$ be the common word length in $\C$. For an integer $M\ge1$ put
+\[
+      m=TM,\qquad \ell=km,\qquad w=mg+\ell c.
+\]
+Consider the $S=N^mP^\ell$ pairs $(u,h)\in\C^m\times\D^\ell$. The matrix $\ev{uh}$ has height at most $2^w$, so give the pair its label from Lemma~\ref{boxes}. If the label classes have sizes $s_i$, the number of ordered pairs of pairs $((u,h),(v,z))$ with equal label is
+\[
+           \sum_i s_i^2 \ \ge\ S^2/Z_w
+\]
+by Cauchy--Schwarz. At most $N^mP^{2\ell}$ of these have $u=v$.
+
+For all sufficiently large $M$, we have the strict inequality
+\begin{equation}\label{slack}
+ \frac{S^2}{Z_w}>N^mP^{2\ell}+md\,N^{2m+M+1}.
+\end{equation}
+Indeed, the base-two logarithms of the ratios of the left side to the first and second summands, respectively, are
+\begin{align*}
+    &m(Tk-2g-2kc)-6-\log_2(w+2),\\
+    &m(k-2g)-Tk-6-\log_2\!\bigl(md(w+2)\bigr).
+\end{align*}
+The second equality uses $TkM=km$. Both linear coefficients are positive by the choices of $T,k$. As $M$ grows with $\C$ fixed, $w$ is linear in $m$ and the logarithmic terms grow sublinearly. Both ratios therefore exceed $2$ for large $M$, giving~\eqref{slack}.
+
+Delete the pairs with $u=v$. The length $p$ of the longest common letter prefix of $u$ and $v$ lies in $\{0,\dots,md-1\}$. By~\eqref{slack} some fixed $p$ occurs in more than $N^{2m+M+1}$ surviving pairs. Keep this class and put $j=\lfloor p/d\rfloor<m$.
+
+\newpage
+\section{Reading the quotient words}\label{read}
+For a retained pair, the matrix $\ev{vz}^{-1}\ev{uh}$ has height at most $32$. We use two descriptions of its word. The first controls the denominator. The second bounds the multiplicity of the reduced word.
+
+\subsection*{Deleting whole blocks}
+The words $u$ and $v$ have a common initial string of $j$ complete $\C$-blocks. Delete those blocks and write $u=w_0\widetilde u$, $v=w_0\widetilde v$, so that both remainders belong to $\C^{m-j}$. Then
+\begin{equation}\label{den}
+ \ev{vz}^{-1}\ev{uh}=
+ \ev{z}^{-1}\ev{\widetilde v}^{-1}\ev{\widetilde u}\ev{h}.
+\end{equation}
+Both outside matrices are integral. Thus the matrix in~\eqref{den} has denominator exponent at most $2(m-j)n$. This estimate requires no bound for a fraction of a block.
+
+\subsection*{Deleting the exact prefix}
+Now write $u=xu_*$ and $v=xv_*$ with $|x|=p$. The remainders have the same positive length $md-p$, have different first letters, and end in $b^{\pm1}$. Consider the formal word
+\begin{equation}\label{Y}
+                   Y=z^{-1}\,v_*^{-1}\,u_*\,h .
+\end{equation}
+The middle junction is reduced because the first letters of $v_*,u_*$ differ. At either outside junction a letter of type $a$ meets one of type $b$. Hence $Y$ is reduced, has length $2\ell e+2(md-p)$, and begins and ends in letters of type $b$. Its value is the matrix in~\eqref{den}.
+
+Given $Y$, read $\ell e$ letters from each end to recover $z,h$. Split the remaining segment into two equal parts to recover $v_*,u_*$. The only missing string is $x$. It is determined by $p$ and the first $j+1$ blocks of $u$, so there are at most $N^{j+1}$ choices for it. This bounds the multiplicity of each \emph{formal word} $Y$, regardless of any coincidences between matrix values.
+
+\subsection*{Restoring the first letter}
+By the choice of $p$ in Section~\ref{amp}, more than $N^{2m+M+1}$ ordered pairs remain. Dividing by the multiplicity bound, the number of distinct words in~\eqref{Y} is strictly greater than
+\[
+ \frac{N^{2m+M+1}}{N^{j+1}}=N^{2m+M-j}
+                  \ \ge\ N^{2(m-j)+M}=2^{Tk'}.
+\]
+Prepend $a^t$ to each $Y$. The words remain distinct and reduced, and now have the required first and last letters. The factor $A^t$ is integral and has height at most $2(s+1)$, so the new height is at most $2(s+1)\cdot32\le 2^g$. The denominator exponent remains bounded by $n'=2(m-j)n$.
+Retain exactly $2^{Tk'}$ words. This proves Proposition~\ref{step}.\hfill$\square$
+
+\smallskip
+\noindent Each full common block removes two contributions of $n$ to the denominator exponent. Reconstructing it costs at most one choice among $N$ possibilities. The extra factor $N$ in the multiplicity bound accounts for a possible partial block.
+
+\newpage
+\section{A relation and a non-free group}
+\subsection*{Iteration against the integer grid}
+Take $k_0=8(g+1)$ and apply Lemma~\ref{initial} with $r=Tk_0$. Since $2^g\ge4$, we obtain a table with parameters $(k_0,n_0)$ for some $n_0\ge1$. Each application of Proposition~\ref{step} increases $k$ and preserves positivity of $n$. Moreover, by~\eqref{stepformula} and $m=TM$,
+\begin{equation}\label{gain}
+ \frac{k'}{n'}=\left(1+\frac{M}{2(m-j)}\right)\frac{k}{n}
+        \ \ge\ \left(1+\frac1{2T}\right)\frac{k}{n}.
+\end{equation}
+This gain is uniform even if the word length and the choice of $M$ change at every application.
+
+Suppose $\pi_q$ were injective. Distinct reduced words would have distinct matrix values. In a table with parameters $(k,n)$ each matrix, multiplied by $t^n$, has four integer entries of absolute value at most $2^g t^n$. Consequently
+\begin{equation}\label{grid}
+          2^{Tk}\le (2\cdot2^g t^n+1)^4 .
+\end{equation}
+Since $t\le 2^t$ and $n,T\ge1$, taking base-two logarithms yields
+\[
+         Tk\le 4(g+tn+2),\qquad \frac{k}{n}\le4(g+t+2).
+\]
+ After finitely many iterations,~\eqref{gain} contradicts this bound.
+
+Equivalently, some table contains two distinct words $u,v$ with $\ev{u}=\ev{v}$. Let $x$ be their longest common prefix and write $u=xu_*$ and $v=xv_*$. The remainders are nonempty with different first letters. Thus $v_*^{-1}u_*$ is a nonempty reduced word with value $I$. This proves the first assertion of Theorem~\ref{main}. The argument gives existence and allows very long relations.
+
+\subsection*{From a kernel element to abstract non-freeness}
+For completeness we recall why every surjective endomorphism of $F=F(a,b)$ is injective. First, every $g\in F\setminus\{1\}$ survives in a finite permutation group. Take the finite set $V$ of suffixes of a reduced word for $g$, viewed as elements of $F$ and including the empty suffix. For $x=a,b$, left multiplication by $x$ gives a partial bijection on $V$ wherever the result stays in $V$. Extend each to a permutation of $V$ by matching the unused domain and range. Applying the letters of $g$ from right to left takes the identity successively through the suffixes to $g$. Inverse letters use the reverse edges. The resulting permutation is nontrivial.
+
+For a finite group $K$, the set $\operatorname{Hom}(F,K)$ is finite because the two generator images determine a homomorphism. If $\varphi\colon F\to F$ is onto, precomposition with $\varphi$ is injective on this set, hence bijective. Every homomorphism $F\to K$ therefore factors through $\varphi$. The preceding separation property forces $\ker\varphi=\{1\}$.
+
+Finally $A$ and $B$ do not commute, since the bottom right entries of $AB$ and $BA$ differ by $q$. If their subgroup were free, it would have a basis with at least two elements and would therefore map onto $F$. Composing this surjection with $\pi_q$ restricted in codomain to its image would give a surjective endomorphism of $F$ with nontrivial kernel. This contradiction proves the second assertion.\hfill$\square$
+
+\newpage
+\section{Formal statements and verification}
+Lean proves non-freeness in both matrix conventions and the existence of a nontrivial kernel for the rational representation. The statements use mathlib's \code{IsFreeGroup} and \code{Subgroup.closure}. The latter denotes the subgroup generated by a set.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}p{.44\linewidth}@{\hspace{.035\linewidth}}p{.525\linewidth}@{}}
+\toprule
+\textbf{Lean declaration} & \textbf{Content}\\
+\midrule
+\code{LU.kim\_koberda} & The explicit complex subgroup in Section~1 is not free.\\
+\code{LU.lyndon\_ullman\_matrices} & The subgroup generated by $A(q),B$ in $\SL(\Q)$ is not free.\\
+\code{LU.lyndon\_ullman\_explicit} & Every homomorphism with the two specified generator values has a nontrivial kernel.\\
+\code{LU.lyndon\_ullman\_relation} & There exists a nonempty reduced word with matrix value $I$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof uses natural-number inequalities in place of the logarithms in Section~\ref{amp}. In particular, \code{LU.numeric\_growth} supplies the strict inequality~\eqref{slack}, \code{LU.quot\_fiber\_card} bounds the multiplicities, and \code{LU.table\_step} proves~\eqref{stepformula}. The final contradiction is \code{LU.numeric\_impossible} together with \code{LU.table\_cap}.
+
+\subsection*{Reproduction}
+The repository \href{\repourl}{\code{wingsyuyi-satori/lyndon-ullman}} at tag \code{v1.0.0} pins Lean~4.35.0 and \mbox{mathlib~v4.35.0}. From its root run \code{lake exe cache get}, \code{lake build}, and \code{lake env lean Audit.lean}. The audited declarations depend only on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. The optional command \code{lake env python verify.py --kernels} exports eight target declarations with their dependencies and replays them using six checkers distributed with Lean. The source includes the audit results.
+
+\subsection*{Authorship and assistance}
+Published under the GitHub username \textbf{wingsyuyi-satori}. OpenAI Codex provided substantial assistance with the derivation, the Lean formalization, verification and preparation of this manuscript.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{LU} R.~C. Lyndon and J.~L. Ullman.
+\href{https://doi.org/10.4153/CJM-1969-153-1}{Groups generated by two parabolic linear fractional transformations}.
+\emph{Canadian Journal of Mathematics} \textbf{21} (1969), 1388--1403.
+\bibitem{KK} S.-h. Kim and T. Koberda.
+Non-freeness of groups generated by two parabolic elements with small rational parameters.
+\href{https://arxiv.org/abs/1901.06375v4}{arXiv:1901.06375v4} (2020), Main Conjecture, p.~2.
+\bibitem{BF} N. Brody, D. Fisher, M. Mj and W. van Limbeek.
+Greenberg--Shalom's commensurator hypothesis and applications.
+\href{https://arxiv.org/abs/2308.07785v3}{arXiv:2308.07785v3} (2025), Conjecture~3.9 and Theorem~3.10.
+\end{thebibliography}
+\endgroup
+\end{document}

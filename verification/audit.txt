@@ -1,0 +1,43 @@
+LU.kim_koberda (q : ℚ) (hpos : 0 < |q|) (hb : |q| < 4) :
+  ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; 1, 1], LU.kim_koberda._proof_1⟩, ⟨!![1, ↑q; 0, 1], ⋯⟩})
+LU.lyndon_ullman_matrices (q : ℚ) (h : 0 < |q|) (hb : |q| < 4) :
+  ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; q, 1], ⋯⟩, ⟨!![1, 1; 0, 1], LU.lyndon_ullman_matrices._proof_2⟩})
+LU.lyndon_ullman_explicit (q : ℚ) (h : 0 < |q|) (b : |q| < 4)
+  (f : FreeGroup Bool →* Matrix.SpecialLinearGroup (Fin 2) ℚ) (hA : ↑(f (FreeGroup.of false)) = !![1, 0; q, 1])
+  (hB : ↑(f (FreeGroup.of true)) = !![1, 1; 0, 1]) : ∃ g, g ≠ 1 ∧ f g = 1
+def LU.generatorsQ : ℚ → Bool → LU.SL2Q :=
+fun q x =>
+  match x with
+  | false => ⟨!![1, 0; q, 1], ⋯⟩
+  | true => ⟨!![1, 1; 0, 1], LU.generatorsQ._proof_4⟩
+def LU.representationQ : ℚ → FreeGroup Bool →* LU.SL2Q :=
+fun q => FreeGroup.lift (LU.generatorsQ q)
+LU.representationQ_lower (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of false)) = !![1, 0; q, 1]
+LU.representationQ_upper (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of true)) = !![1, 1; 0, 1]
+LU.lyndon_ullman_kernel (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ g, g ≠ 1 ∧ (LU.representationQ q) g = 1
+LU.lyndon_ullman_relation (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ w, LU.Reduced w ∧ w ≠ [] ∧ LU.eval (↑q) w = 1
+LU.lyndon_ullman (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representationQ q)
+LU.lyndon_ullman_not_free (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬IsFreeGroup ↥(LU.representationQ q).range
+LU.lyndon_ullman_real (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representation ↑q)
+'LU.representationQ_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.representationQ_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.representationQ_range_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.integer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.initial_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.quot_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.quot_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.select_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.table_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.table_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.numeric_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.positive_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.FreeSeparation.hopfian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.lyndon_ullman_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LU.kim_koberda' depends on axioms: [propext, Classical.choice, Quot.sound]
