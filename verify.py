@@ -14,6 +14,7 @@ from collections import Counter
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / ".lake" / "verification"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+INTERFACES = {"Audit.kimKoberda", "Audit.rational", "Audit.kernel"}
 TARGETS = {
     "LU.lyndon_ullman_relation",
     "LU.lyndon_ullman_kernel",
@@ -33,22 +34,30 @@ def require(ok, message):
 
 
 def check_source():
-    files = [ROOT / "LyndonUllman.lean", ROOT / "Audit.lean"]
-    files += sorted((ROOT / "LyndonUllman").rglob("*.lean"))
+    files = []
+    for folder, dirs, names in os.walk(ROOT):
+        # Exclude dependencies and build products, including the proof exports.
+        dirs[:] = [d for d in dirs if d not in {".lake", ".git"}]
+        files.extend(Path(folder) / name for name in names if name.endswith(".lean"))
+    require(ROOT / "Statement.lean" in files, "Missing independent Statement.lean")
     banned = re.compile(
-        r"\b(?:sorry|admit|axiom|unsafe|native_decide|ofReduceBool|ofReduceNat|"
+        r"\b(?:sorry|admit|axiom|constant|unsafe|native_decide|ofReduceBool|ofReduceNat|"
         r"implemented_by|extern|initialize|run_tac|run_cmd|sorryAx)\b"
     )
-    for path in files:
-        found = banned.search(path.read_text(encoding="utf-8"))
-        require(found is None, f"Review flagged source in {path.name}")
-    print(f"Source screen passed for {len(files)} Lean files.")
+    for path in sorted(files):
+        source = path.read_text(encoding="utf-8")
+        found = banned.search(source)
+        if found:
+            line = source.count("\n", 0, found.start()) + 1
+            raise SystemExit(f"{path.relative_to(ROOT)}:{line}: flagged {found.group()!r}")
+    print(f"Source screen passed for {len(files)} Lean files.", flush=True)
 
 
 def check_output(lean, env):
     text = (ROOT / "Audit.lean").read_text(encoding="utf-8")
     expected = set(re.findall(r"^#print axioms ([\w.]+)$", text, re.M))
-    require(TARGETS <= expected, "A target is missing from Audit.lean")
+    require((TARGETS | INTERFACES) <= expected, "A target is missing from Audit.lean")
+    require(len(expected) == 25, "Expected 22 project declarations and three interface checks")
     run = subprocess.run(
         [lean, "-t", "0", "Audit.lean"], cwd=ROOT, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -58,6 +67,7 @@ def check_output(lean, env):
     require(run.returncode == 0, "Audit.lean failed")
     found = {}
     for name, axioms in re.findall(r"'([\w.]+)' depends on axioms:\s*\[([^\]]*)\]", log):
+        require(name not in found, f"Duplicate axiom report for {name}")
         found[name] = set(x.strip() for x in axioms.split(","))
     require(set(found) == expected, f"Unexpected audit output for {set(found) ^ expected}")
     for name, axioms in found.items():

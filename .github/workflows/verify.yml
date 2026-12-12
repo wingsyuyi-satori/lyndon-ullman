@@ -1,0 +1,50 @@
+name: Lean verification
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit axioms and replay proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan from a verified release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Lean and imported mathlib dependencies
+        shell: bash
+        run: |
+          test ! -e .lake
+          lean --version
+          lake --version
+          git grep -hE '^(public )?import Mathlib\.' -- '*.lean' | awk '{print $NF}' | sort -u > "$RUNNER_TEMP/modules"
+          mapfile -t modules < "$RUNNER_TEMP/modules"
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          test ! -e .lake/build/lib/lean/LyndonUllman.olean
+          git -C .lake/packages/mathlib rev-parse HEAD
+
+      - name: Run lake build, check the independent statements and axioms, and replay all six checkers
+        run: lake env python3 -u verify.py --kernels

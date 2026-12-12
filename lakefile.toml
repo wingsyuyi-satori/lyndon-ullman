@@ -1,6 +1,6 @@
 name = "LyndonUllman"
 version = "1.0.0"
-defaultTargets = ["LyndonUllman"]
+defaultTargets = ["LyndonUllman", "Audit"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,7 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "LyndonUllman"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Statement", "Audit"]
