@@ -1,0 +1,145 @@
+GitHub Actions verification step output (Ubuntu 24.04)
+Commit 60d2de84e4f8b31a30950f653a0208a718d7f324
+https://github.com/wingsyuyi-satori/lyndon-ullman/actions/runs/48959005510/job/150583589447
+Command  lake env python3 -u verify.py --kernels
+
+2026-12-12T09:41:46.0276011Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-12T09:41:46.0305834Z Source screen passed for 22 Lean files.
+2026-12-12T09:41:48.0958051Z ✔ [1787/1810] Built Statement (980ms)
+2026-12-12T09:41:48.1976842Z ✔ [1788/1810] Built LyndonUllman.Base (1.2s)
+2026-12-12T09:41:48.6034657Z ✔ [1789/1810] Built LyndonUllman.Numeric (1.4s)
+2026-12-12T09:41:49.9093933Z ✔ [1790/1810] Built LyndonUllman.Grid (1.6s)
+2026-12-12T09:41:50.1076787Z ✔ [1791/1810] Built LyndonUllman.Count (1.8s)
+2026-12-12T09:41:50.6107145Z ✔ [1792/1810] Built LyndonUllman.Boxes (2.3s)
+2026-12-12T09:41:51.5137097Z ✔ [1793/1810] Built LyndonUllman.Algebra (2.0s)
+2026-12-12T09:41:51.7169194Z ✔ [1794/1810] Built LyndonUllman.Words (1.8s)
+2026-12-12T09:41:53.1277531Z ✔ [1795/1810] Built LyndonUllman.Decode (1.4s)
+2026-12-12T09:41:53.5297542Z ✔ [1796/1810] Built LyndonUllman.Rational (1.8s)
+2026-12-12T09:41:53.9263974Z ✔ [1797/1810] Built LyndonUllman.Orbit (2.4s)
+2026-12-12T09:41:54.8278451Z ✔ [1798/1810] Built LyndonUllman.FreeGroup (1.8s)
+2026-12-12T09:41:54.9279858Z ✔ [1799/1810] Built LyndonUllman.Select (1.4s)
+2026-12-12T09:41:55.4301388Z ✔ [1800/1810] Built LyndonUllman.Initial (1.5s)
+2026-12-12T09:41:56.0317338Z ✔ [1801/1810] Built LyndonUllman.FreeGroupQ (1.2s)
+2026-12-12T09:41:56.5313490Z ✔ [1802/1810] Built LyndonUllman.Integral (4.8s)
+2026-12-12T09:41:56.9356431Z ✔ [1803/1810] Built LyndonUllman.Abstract (960ms)
+2026-12-12T09:41:57.5362842Z ✔ [1804/1810] Built LyndonUllman.Step (954ms)
+2026-12-12T09:41:58.2369650Z ✔ [1805/1810] Built LyndonUllman.Theorem (774ms)
+2026-12-12T09:41:59.1379543Z ✔ [1806/1810] Built LyndonUllman.Normalization (901ms)
+2026-12-12T09:41:59.9387171Z ✔ [1807/1810] Built LyndonUllman (729ms)
+2026-12-12T09:42:00.8396793Z ℹ [1809/1810] Built Audit (947ms)
+2026-12-12T09:42:00.8397540Z info: Audit.lean:9:0: LU.kim_koberda (q : ℚ) (hpos : 0 < |q|) (hb : |q| < 4) :
+2026-12-12T09:42:00.8398989Z   ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; 1, 1], LU.kim_koberda._proof_1⟩, ⟨!![1, ↑q; 0, 1], ⋯⟩})
+2026-12-12T09:42:00.8400171Z info: Audit.lean:10:0: LU.lyndon_ullman_matrices (q : ℚ) (h : 0 < |q|) (hb : |q| < 4) :
+2026-12-12T09:42:00.8401089Z   ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; q, 1], ⋯⟩, ⟨!![1, 1; 0, 1], LU.lyndon_ullman_matrices._proof_2⟩})
+2026-12-12T09:42:00.8401729Z info: Audit.lean:11:0: LU.lyndon_ullman_explicit (q : ℚ) (h : 0 < |q|) (b : |q| < 4)
+2026-12-12T09:42:00.8402504Z   (f : FreeGroup Bool →* Matrix.SpecialLinearGroup (Fin 2) ℚ) (hA : ↑(f (FreeGroup.of false)) = !![1, 0; q, 1])
+2026-12-12T09:42:00.8403537Z   (hB : ↑(f (FreeGroup.of true)) = !![1, 1; 0, 1]) : ∃ g, g ≠ 1 ∧ f g = 1
+2026-12-12T09:42:00.8404106Z info: Audit.lean:12:0: def LU.generatorsQ : ℚ → Bool → LU.SL2Q :=
+2026-12-12T09:42:00.8404544Z fun q x =>
+2026-12-12T09:42:00.8404899Z   match x with
+2026-12-12T09:42:00.8405217Z   | false => ⟨!![1, 0; q, 1], ⋯⟩
+2026-12-12T09:42:00.8405809Z   | true => ⟨!![1, 1; 0, 1], LU.generatorsQ._proof_4⟩
+2026-12-12T09:42:00.8406684Z info: Audit.lean:13:0: def LU.representationQ : ℚ → FreeGroup Bool →* LU.SL2Q :=
+2026-12-12T09:42:00.8407176Z fun q => FreeGroup.lift (LU.generatorsQ q)
+2026-12-12T09:42:00.8407902Z info: Audit.lean:14:0: LU.representationQ_lower (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of false)) = !![1, 0; q, 1]
+2026-12-12T09:42:00.8408741Z info: Audit.lean:15:0: LU.representationQ_upper (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of true)) = !![1, 1; 0, 1]
+2026-12-12T09:42:00.8409609Z info: Audit.lean:16:0: LU.lyndon_ullman_kernel (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ g, g ≠ 1 ∧ (LU.representationQ q) g = 1
+2026-12-12T09:42:00.8410459Z info: Audit.lean:17:0: LU.lyndon_ullman_relation (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ w, LU.Reduced w ∧ w ≠ [] ∧ LU.eval (↑q) w = 1
+2026-12-12T09:42:00.8411233Z info: Audit.lean:18:0: LU.lyndon_ullman (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representationQ q)
+2026-12-12T09:42:00.8412043Z info: Audit.lean:19:0: LU.lyndon_ullman_not_free (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬IsFreeGroup ↥(LU.representationQ q).range
+2026-12-12T09:42:00.8412923Z info: Audit.lean:20:0: LU.lyndon_ullman_real (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representation ↑q)
+2026-12-12T09:42:00.8413766Z info: Audit.lean:22:0: 'LU.representationQ_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8415051Z info: Audit.lean:23:0: 'LU.representationQ_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8416399Z info: Audit.lean:24:0: 'LU.representationQ_range_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8417012Z info: Audit.lean:25:0: 'LU.integer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8417644Z info: Audit.lean:26:0: 'LU.initial_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8418287Z info: Audit.lean:27:0: 'LU.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8418763Z info: Audit.lean:28:0: 'LU.quot_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8419254Z info: Audit.lean:29:0: 'LU.quot_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8419731Z info: Audit.lean:30:0: 'LU.select_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8420209Z info: Audit.lean:31:0: 'LU.table_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8420680Z info: Audit.lean:32:0: 'LU.table_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8421220Z info: Audit.lean:33:0: 'LU.numeric_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8421720Z info: Audit.lean:34:0: 'LU.positive_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8422240Z info: Audit.lean:35:0: 'LU.FreeSeparation.hopfian' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8422782Z info: Audit.lean:36:0: 'LU.lyndon_ullman_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8423285Z info: Audit.lean:37:0: 'LU.lyndon_ullman_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8423773Z info: Audit.lean:38:0: 'LU.lyndon_ullman' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8424299Z info: Audit.lean:39:0: 'LU.lyndon_ullman_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8424788Z info: Audit.lean:40:0: 'LU.lyndon_ullman_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8425296Z info: Audit.lean:41:0: 'LU.lyndon_ullman_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8425999Z info: Audit.lean:42:0: 'LU.lyndon_ullman_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8426601Z info: Audit.lean:43:0: 'LU.kim_koberda' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8427078Z info: Audit.lean:44:0: 'Audit.kimKoberda' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8427549Z info: Audit.lean:45:0: 'Audit.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8428077Z info: Audit.lean:46:0: 'Audit.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:00.8428461Z Build completed successfully (1810 jobs).
+2026-12-12T09:42:01.8137444Z LU.kim_koberda (q : ℚ) (hpos : 0 < |q|) (hb : |q| < 4) :
+2026-12-12T09:42:01.8138394Z   ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; 1, 1], LU.kim_koberda._proof_1⟩, ⟨!![1, ↑q; 0, 1], ⋯⟩})
+2026-12-12T09:42:01.8139019Z LU.lyndon_ullman_matrices (q : ℚ) (h : 0 < |q|) (hb : |q| < 4) :
+2026-12-12T09:42:01.8139826Z   ¬IsFreeGroup ↥(Subgroup.closure {⟨!![1, 0; q, 1], ⋯⟩, ⟨!![1, 1; 0, 1], LU.lyndon_ullman_matrices._proof_2⟩})
+2026-12-12T09:42:01.8140474Z LU.lyndon_ullman_explicit (q : ℚ) (h : 0 < |q|) (b : |q| < 4)
+2026-12-12T09:42:01.8141238Z   (f : FreeGroup Bool →* Matrix.SpecialLinearGroup (Fin 2) ℚ) (hA : ↑(f (FreeGroup.of false)) = !![1, 0; q, 1])
+2026-12-12T09:42:01.8141881Z   (hB : ↑(f (FreeGroup.of true)) = !![1, 1; 0, 1]) : ∃ g, g ≠ 1 ∧ f g = 1
+2026-12-12T09:42:01.8142375Z def LU.generatorsQ : ℚ → Bool → LU.SL2Q :=
+2026-12-12T09:42:01.8142855Z fun q x =>
+2026-12-12T09:42:01.8143094Z   match x with
+2026-12-12T09:42:01.8143560Z   | false => ⟨!![1, 0; q, 1], ⋯⟩
+2026-12-12T09:42:01.8143918Z   | true => ⟨!![1, 1; 0, 1], LU.generatorsQ._proof_4⟩
+2026-12-12T09:42:01.8144362Z def LU.representationQ : ℚ → FreeGroup Bool →* LU.SL2Q :=
+2026-12-12T09:42:01.8144739Z fun q => FreeGroup.lift (LU.generatorsQ q)
+2026-12-12T09:42:01.8145285Z LU.representationQ_lower (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of false)) = !![1, 0; q, 1]
+2026-12-12T09:42:01.8146554Z LU.representationQ_upper (q : ℚ) : ↑((LU.representationQ q) (FreeGroup.of true)) = !![1, 1; 0, 1]
+2026-12-12T09:42:01.8147248Z LU.lyndon_ullman_kernel (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ g, g ≠ 1 ∧ (LU.representationQ q) g = 1
+2026-12-12T09:42:01.8147918Z LU.lyndon_ullman_relation (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ∃ w, LU.Reduced w ∧ w ≠ [] ∧ LU.eval (↑q) w = 1
+2026-12-12T09:42:01.8148666Z LU.lyndon_ullman (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representationQ q)
+2026-12-12T09:42:01.8149497Z LU.lyndon_ullman_not_free (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬IsFreeGroup ↥(LU.representationQ q).range
+2026-12-12T09:42:01.8150241Z LU.lyndon_ullman_real (q : ℚ) (hq : q ≠ 0) (hb : |q| < 4) : ¬Function.Injective ⇑(LU.representation ↑q)
+2026-12-12T09:42:01.8150927Z 'LU.representationQ_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8151591Z 'LU.representationQ_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8152331Z 'LU.representationQ_range_eq_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8152994Z 'LU.integer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8153536Z 'LU.initial_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8154174Z 'LU.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8155527Z 'LU.quot_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8156153Z 'LU.quot_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8156778Z 'LU.select_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8157377Z 'LU.table_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8157947Z 'LU.table_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8158560Z 'LU.numeric_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8159456Z 'LU.positive_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8160123Z 'LU.FreeSeparation.hopfian' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8160727Z 'LU.lyndon_ullman_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8161251Z 'LU.lyndon_ullman_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8161731Z 'LU.lyndon_ullman' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8162268Z 'LU.lyndon_ullman_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8162834Z 'LU.lyndon_ullman_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8163620Z 'LU.lyndon_ullman_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8164252Z 'LU.lyndon_ullman_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8164829Z 'LU.kim_koberda' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8165594Z 'Audit.kimKoberda' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8166146Z 'Audit.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8166621Z 'Audit.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-12T09:42:01.8167034Z Axiom audit passed for 25 declarations.
+2026-12-12T09:42:01.8167373Z Audit directory: .lake/verification/run-2t48pglo
+2026-12-12T09:42:08.4853440Z Export contains 15442 declarations. Counts: {'axiom': 3, 'def': 4380, 'inductive': 489, 'opaque': 13, 'quot': 4, 'thm': 10553}
+2026-12-12T09:42:08.4854068Z Export includes all 8 targets and ['Classical.choice', 'Quot.sound', 'propext'].
+2026-12-12T09:42:08.4854594Z Export size is 83230540 bytes. SHA256 c7393f5a3481a01ffa6f2de74fe23b9604eabb9af153f31f671873fc99f87fa7
+2026-12-12T09:42:08.4876984Z Running leanchecker ...
+2026-12-12T09:42:17.3716797Z Lean default kernel accepts the solution
+2026-12-12T09:42:17.3722464Z leanchecker exit 0 after 8.9 s
+2026-12-12T09:42:17.3723100Z Running leanchecker-paranoid ...
+2026-12-12T09:42:27.6375117Z Lean default kernel accepts the solution
+2026-12-12T09:42:27.6375949Z leanchecker-paranoid exit 0 after 10.3 s
+2026-12-12T09:42:27.6376233Z Running lean4lean ...
+2026-12-12T09:42:38.5123486Z checked 15439 declarations
+2026-12-12T09:42:38.5126798Z lean4lean exit 0 after 10.9 s
+2026-12-12T09:42:38.5127176Z Running nanoda_bin ...
+2026-12-12T09:42:43.0039440Z nanoda_bin exit 0 after 4.5 s
+2026-12-12T09:42:43.0039816Z Running con-ron ...
+2026-12-12T09:42:45.3119109Z con-ron: accepted 15442 declarations (--verified)
+2026-12-12T09:42:45.3119557Z con-ron exit 0 after 2.3 s
+2026-12-12T09:42:45.3120074Z Running con-leche ...
+2026-12-12T09:42:49.9284483Z con-leche: accepted 15442 declarations (--verified)
+2026-12-12T09:42:49.9284923Z con-leche exit 0 after 4.6 s
+2026-12-12T09:42:49.9285197Z All six replays passed on the same export.

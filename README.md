@@ -2,7 +2,7 @@
 
 [**Main statement · Statement.lean lines 12–17**](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/7d11a53becaef0cd29f7e034a53eac0ee607093f/Statement.lean#L12-L17) · [Rational matrices](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/7d11a53becaef0cd29f7e034a53eac0ee607093f/Statement.lean#L20-L25) · [Kernel](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/7d11a53becaef0cd29f7e034a53eac0ee607093f/Statement.lean#L28-L33) · [Proofs checked against all three statements](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/7d11a53becaef0cd29f7e034a53eac0ee607093f/Audit.lean#L5-L7)
 
-[![Lean verification](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml?query=branch%3Amain) · [Public verification logs](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml) · [Verification procedure](VERIFICATION.md)
+[![Lean verification](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml?query=branch%3Amain) · [Linux verification log (no sign-in)](verification/ci-linux.txt) · [All runs](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml) · [Verification procedure](VERIFICATION.md)
 
 **wingsyuyi-satori** · Preprint and Lean 4 formalization · v1.0.0 · 12 December 2026
 

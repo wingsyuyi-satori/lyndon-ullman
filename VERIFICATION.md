@@ -14,7 +14,9 @@ To run the full verification locally with Git, Elan and Python 3.10 or later, us
 lake exe cache get && lake env python3 verify.py --kernels
 ```
 
-The script invokes `lake build` and checks the audit output before exporting the eight original targets for the six replays described below. [Select a run](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml) to see the commit, toolchain, three interface axiom reports, export digest and replay results in the job summary. The full log includes all 25 axiom reports.
+The script invokes `lake build` and checks the audit output before exporting the eight original targets for the six replays described below. [Select a run](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml) to see the current status.
+
+The [archived Linux transcript](verification/ci-linux.txt) preserves the verification step from [GitHub Actions run 48959005510](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/runs/48959005510/job/150583589447) at [commit 60d2de8](https://github.com/wingsyuyi-satori/lyndon-ullman/commit/60d2de84e4f8b31a30950f653a0208a718d7f324). It includes all 25 axiom reports and the six replay results. The export has the same SHA-256 digest as the original Windows run. The transcript is a snapshot of that commit. The README badge follows the latest push to `main`.
 
 ## Original v1.0.0 verification
 
