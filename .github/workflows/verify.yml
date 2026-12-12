@@ -47,4 +47,15 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD
 
       - name: Run lake build, check the independent statements and axioms, and replay all six checkers
-        run: lake env python3 -u verify.py --kernels
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env python3 -u verify.py --kernels | tee "$RUNNER_TEMP/verify.log"
+          {
+            echo '### Lean verification'
+            echo '```text'
+            echo "Commit $GITHUB_SHA"
+            echo "mathlib $(git -C .lake/packages/mathlib rev-parse HEAD)"
+            grep -E "^(Lean \(version |Source screen passed|Build completed|'Audit\.|Axiom audit passed|Export includes|Export size|All six replays)|exit 0 after" "$RUNNER_TEMP/verify.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

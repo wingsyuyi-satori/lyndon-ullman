@@ -1,10 +1,26 @@
-# Verification report for v1.0.0
+# Verification of the Lean proofs
 
 The project states and proves non-freeness for every rational $q$ with $0<|q|<4$. This report records the checks on the Lean project. It makes no claim of journal review or of priority.
 
-## Exactly what is checked
+## Automated verification on the main branch
 
-The first three `example` declarations in [Audit.lean](Audit.lean) restate the expected interfaces without project-specific definitions in their types. Lean must accept the supplied theorem at each of those types.
+The [GitHub Actions workflow](.github/workflows/verify.yml) runs on branch pushes, pull requests and manual dispatch. Each job starts with a fresh Ubuntu checkout and read-only repository permissions. It verifies the Elan installer digest, reads the pinned Lean toolchain and downloads cached builds for the mathlib imports and their dependencies. It builds this project's Lean modules from source.
+
+[Statement.lean](Statement.lean) depends only on mathlib. [Audit.lean](Audit.lean#L5-L7) checks that the three published proofs have those exact types. Both files are part of the default `lake build`. The [verification script](verify.py) screens project Lean files for placeholders and explicit axiom declarations and checks the transitive axiom reports for all 22 original declarations and the three new interface theorems. Every report must contain exactly `propext`, `Classical.choice` and `Quot.sound`. The source screen is a conservative text check and can flag a word in a comment.
+
+To run the full verification locally with Git, Elan and Python 3.10 or later, use the following command from a checkout of `main`.
+
+```sh
+lake exe cache get && lake env python3 verify.py --kernels
+```
+
+The script invokes `lake build` and checks the audit output before exporting the eight original targets for the six replays described below. [Select a run](https://github.com/wingsyuyi-satori/lyndon-ullman/actions/workflows/verify.yml) to see the commit, toolchain, three interface axiom reports, export digest and replay results in the job summary. The full log includes all 25 axiom reports.
+
+## Original v1.0.0 verification
+
+The [release tag](https://github.com/wingsyuyi-satori/lyndon-ullman/tree/v1.0.0) predates the separate statement file and CI. The archived build, audit and replay logs below describe that release. Its proof sources and dependency pins are unchanged.
+
+The first three `example` declarations in the [original audit](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/v1.0.0/Audit.lean#L11-L30) restate the expected interfaces without project-specific definitions in their types. Lean must accept the supplied theorem at each of those types.
 
 1. [`LU.kim_koberda`](LyndonUllman/Normalization.lean#L69) uses the lower shear with entry $1$ and the upper shear with entry $q$, as elements of $\mathrm{SL}_2(\mathbb C)$. It concludes that their generated subgroup is not an abstract free group.
 2. [`LU.lyndon_ullman_matrices`](LyndonUllman.lean#L24) uses the lower shear with entry $q$ and the upper shear with entry $1$ over the rationals. It gives the same abstract group conclusion.
@@ -43,7 +59,7 @@ For the additional audit, run the following with Python 3.10 or later and a Lean
 lake env python verify.py --kernels
 ```
 
-[verify.py](verify.py) screens the Lean sources for proof placeholders, asks Lake to build, then runs `lean -t 0 Audit.lean` and checks the axiom sets. With `--kernels` it also invokes `leanexport` on the following eight declarations, together with their transitive dependencies.
+[The release script](https://github.com/wingsyuyi-satori/lyndon-ullman/blob/v1.0.0/verify.py) screens the Lean sources for proof placeholders, asks Lake to build, then runs `lean -t 0 Audit.lean` and checks the axiom sets. With `--kernels` it also invokes `leanexport` on the following eight declarations, together with their transitive dependencies.
 
 ```text
 LU.kim_koberda
